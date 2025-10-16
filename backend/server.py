@@ -29,7 +29,7 @@ api_router = APIRouter(prefix="/api")
 # Define Models
 class QuizAnswer(BaseModel):
     model_config = ConfigDict(extra="ignore")
-    quiz_id: str
+    quiz_id: int | str
     user_answer: str
     is_correct: bool
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
